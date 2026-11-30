@@ -113,6 +113,7 @@ struct RootView: View {
         .padding(.vertical, 8)
         .contentShape(Rectangle())
         .onTapGesture { searchFocused = true }
+        .hoverFeedback(radius: 0)
     }
 
     // MARK: - Rows / empty state
@@ -257,6 +258,7 @@ struct RootView: View {
                 footerIcon("arrow.clockwise", verticalOffset: -0.5)
             }
             .buttonStyle(.plain)
+            .hoverFeedback()
             .keyboardShortcut("r", modifiers: .command)
             .help("popover.refreshNow")
             .accessibilityLabel(Text("Refresh now"))
@@ -275,6 +277,7 @@ struct RootView: View {
                 footerIcon("gearshape")
             }
             .buttonStyle(.plain)
+            .hoverFeedback()
             .keyboardShortcut(",", modifiers: .command)
             .accessibilityLabel(Text("menu.preferences"))
         }
@@ -324,6 +327,7 @@ struct RootView: View {
         .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
+        .hoverFeedback()
         .help("popover.pinMenu.help")
         .accessibilityLabel(Text("popover.pinMenu.help"))
     }
@@ -366,6 +370,7 @@ struct RootView: View {
                 }
         }
         .buttonStyle(.plain)
+        .hoverFeedback(radius: 3, outset: -2)
         .help(mode == .sections ? "popover.viewMode.sections" : "popover.viewMode.list")
         .accessibilityLabel(Text(title))
         .accessibilityAddTraits(active ? .isSelected : [])
