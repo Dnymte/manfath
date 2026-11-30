@@ -247,6 +247,8 @@ public final class PortStore {
             return String(port.port).contains(query)
                 || port.processName.lowercased().contains(query)
                 || String(port.pid).contains(query)
+                || port.enrichment?.framework?.rowLabel?.lowercased().contains(query) == true
+                || port.enrichment?.projectName?.lowercased().contains(query) == true
         }
 
         return filtered.sorted(by: comparator(for: sortMode))

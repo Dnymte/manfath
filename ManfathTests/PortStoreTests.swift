@@ -97,7 +97,7 @@ final class PortStoreTests: XCTestCase {
             port(3000, name: "Node"),
             port(3001, name: "python"),
         ])
-        store.searchText = "NODE"
+        store.searchText = " nOD "
 
         XCTAssertEqual(store.filteredPorts.map(\.port), [3000])
     }
@@ -111,6 +111,40 @@ final class PortStoreTests: XCTestCase {
         store.searchText = "12"   // matches 1234 and 1299
 
         XCTAssertEqual(store.filteredPorts.map(\.port), [3000, 3002])
+    }
+
+    func testSearchByFrameworkLabelInListAndSections() {
+        let astro = port(4321, name: "node")
+        let next = port(3000, name: "node")
+        let store = makeStore([astro, next, port(8080, name: "node")])
+        store.searchText = "AsTr"
+        XCTAssertTrue(store.filteredPorts.isEmpty)
+
+        store.applyEnrichment(id: astro.id, enrichment: Enrichment(framework: .astro, category: .devServer))
+        store.applyEnrichment(id: next.id, enrichment: Enrichment(framework: .nextjs, category: .devServer))
+
+        XCTAssertEqual(store.filteredPorts.map(\.port), [4321])
+        XCTAssertEqual(store.sectionedPorts.flatMap(\.ports).map(\.port), [4321])
+
+        store.searchText = "Next.J"
+        XCTAssertEqual(store.filteredPorts.map(\.port), [3000])
+        XCTAssertEqual(store.sectionedPorts.flatMap(\.ports).map(\.port), [3000])
+    }
+
+    func testSearchByFullProjectNameInListAndSections() {
+        let astro = port(4321, name: "node")
+        let store = makeStore([astro, port(3000, name: "node")])
+        store.applyEnrichment(id: astro.id, enrichment: Enrichment(
+            framework: .astro,
+            projectName: "alebenassi-com",
+            category: .devServer
+        ))
+
+        for query in ["aleben", "NASSI-COM"] {
+            store.searchText = query
+            XCTAssertEqual(store.filteredPorts.map(\.port), [4321])
+            XCTAssertEqual(store.sectionedPorts.flatMap(\.ports).map(\.port), [4321])
+        }
     }
 
     func testEmptySearchReturnsAll() {

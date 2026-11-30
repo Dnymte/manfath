@@ -132,8 +132,7 @@ struct PortRow: View {
     ///   - both:      project + pid (framework conveyed by the icon)
     private var dimSuffix: String {
         var parts: [String] = []
-        if showLabel, let hint = port.enrichment?.framework,
-           let label = Self.frameworkLabel(for: hint) {
+        if showLabel, let label = port.enrichment?.framework?.rowLabel {
             parts.append(label)
         }
         if let proj = port.enrichment?.projectName, !proj.isEmpty {
@@ -167,27 +166,6 @@ struct PortRow: View {
     /// truly compact — the brand icon already identifies the runtime.
     private var showProcessName: Bool {
         rowDisplay != .iconOnly
-    }
-
-    private static func frameworkLabel(for hint: FrameworkHint) -> String? {
-        switch hint {
-        case .nextjs:     return "next.js"
-        case .vite:       return "vite"
-        case .cra:        return "cra"
-        case .rails:      return "rails"
-        case .django:     return "django"
-        case .flask:      return "flask"
-        case .express:    return "express"
-        case .spring:     return "spring"
-        case .rustRocket: return "rocket"
-        case .rustActix:  return "actix"
-        case .goStdlib:   return "go"
-        case .nuxt:       return "nuxt"
-        case .astro:      return "astro"
-        case .svelte:     return "svelte"
-        case .remix:      return "remix"
-        case .unknown:    return nil
-        }
     }
 
     // MARK: - Tunnel
