@@ -277,7 +277,7 @@ struct PortRow: View {
     }
 
     private var killTextColor: Color {
-        if confirmingKill { return .white }
+        if confirmingKill { return Theme.onDanger }
         return killHovering ? Theme.danger : Theme.inkDim
     }
 

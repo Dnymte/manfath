@@ -62,7 +62,7 @@ struct PortSectionView<RowContent: View>: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .contentShape(Rectangle())
-            .background(Color.black.opacity(0.12))
+            .background(Theme.chromeShade.opacity(0.12))
         }
         .buttonStyle(.plain)
     }

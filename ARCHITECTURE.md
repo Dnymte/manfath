@@ -250,6 +250,10 @@ Filtering order: settings blocklist → port range → search text → sort.
 
 ### `SettingsStore` — @Observable wrapper over UserDefaults
 
+The saved appearance sets the AppKit app appearance. Both the Settings window
+and menu bar popover use the app's effective appearance, which follows macOS
+when System is selected. The shared palette resolves its colors for that appearance.
+
 ```swift
 @MainActor @Observable
 final class SettingsStore {

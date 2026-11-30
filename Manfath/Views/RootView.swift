@@ -53,7 +53,7 @@ struct RootView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(Color.black.opacity(0.2))
+        .background(Theme.chromeShade.opacity(0.2))
     }
 
     private var headerMeta: String {
@@ -280,7 +280,7 @@ struct RootView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
-        .background(Color.black.opacity(0.15))
+        .background(Theme.chromeShade.opacity(0.15))
     }
 
     /// Footer pin menu — lets the user toggle preset groups without
