@@ -248,6 +248,10 @@ final class PortStore {
 
 Filtering order: settings blocklist → port range → search text → sort.
 
+The list and section views share the same search. It matches substrings in
+the port, process name, PID, displayed framework label, and full project
+name, ignoring case.
+
 ### `SettingsStore` — @Observable wrapper over UserDefaults
 
 ```swift
