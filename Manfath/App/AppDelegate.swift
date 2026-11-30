@@ -107,11 +107,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 rootView: SettingsView(settings: store.settings)
             )
             let window = NSWindow(contentViewController: hosting)
-            window.title = "Manfath Settings"
-            window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
+            window.title = String(localized: "settings.window.title")
+            window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
             window.isReleasedWhenClosed = false
             window.setContentSize(NSSize(width: 760, height: 520))
-            window.minSize = NSSize(width: 720, height: 480)
+            window.contentMinSize = NSSize(width: 720, height: 480)
             window.center()
             window.appearance = NSApp.effectiveAppearance
             settingsWindow = window

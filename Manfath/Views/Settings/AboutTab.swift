@@ -1,42 +1,46 @@
 import SwiftUI
 
 struct AboutTab: View {
-    var body: some View {
-        VStack(spacing: 16) {
-            Image("Logo")
-                .resizable()
-                .interpolation(.high)
-                .frame(width: 96, height: 96)
+    @Environment(\.settingsPalette) private var palette
 
-            VStack(spacing: 4) {
-                Text("Manfath")
-                    .font(.system(size: 22, weight: .semibold))
-                Text(versionLine)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
+    var body: some View {
+        SettingsSection(inset: 16) {
+            HStack(spacing: 14) {
+                Image("Logo")
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 64, height: 64)
+                    .accessibilityHidden(true)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Manfath")
+                        .font(.system(size: 17, weight: .semibold))
+                    Text(versionLine)
+                        .font(Theme.monoSize(11))
+                        .foregroundStyle(palette.secondaryText)
+                    Text("A localhost port dashboard for developers.")
+                        .font(.callout)
+                        .foregroundStyle(palette.secondaryText)
+                }
             }
 
-            Text("A localhost port dashboard for developers.")
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+            SettingsDivider().padding(.vertical, 6)
 
             Text("about.updateNote")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
-                .multilineTextAlignment(.center)
-
-            Spacer()
+                .font(.callout)
+                .foregroundStyle(palette.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 16) {
                 Link("Source", destination: URL(string: "https://github.com/Dnymte/manfath")!)
+                    .settingsHoverFeedback(outset: 2)
                 Link("Report an issue", destination: URL(string: "https://github.com/Dnymte/manfath/issues")!)
+                    .settingsHoverFeedback(outset: 2)
             }
-            .font(.caption)
+            .font(.callout.weight(.medium))
+            .foregroundStyle(palette.accent)
+            .padding(.top, 4)
         }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     private var versionLine: String {
