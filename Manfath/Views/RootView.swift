@@ -47,28 +47,13 @@ struct RootView: View {
                     .foregroundStyle(Theme.inkDim)
             }
             Spacer()
-            Text(headerMeta)
+            ScanStatusLabel(store: store)
                 .font(Theme.monoSize(11))
                 .foregroundStyle(Theme.inkFaint)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .background(Color.black.opacity(0.2))
-    }
-
-    private var headerMeta: String {
-        let count = store.filteredPorts.count
-        guard let at = store.lastRefreshAt else {
-            return String(localized: "popover.header.metaCold \(count)")
-        }
-        let elapsed = Date().timeIntervalSince(at)
-        let unit: String
-        if elapsed < 60 {
-            unit = String(format: "%.1fs", elapsed)
-        } else {
-            unit = "\(Int(elapsed / 60))m"
-        }
-        return String(localized: "popover.header.meta \(count) \(unit)")
     }
 
     // MARK: - Search
@@ -119,7 +104,8 @@ struct RootView: View {
 
     @ViewBuilder
     private var content: some View {
-        if store.filteredPorts.isEmpty {
+        let ports = store.filteredPorts
+        if ports.isEmpty {
             EmptyStateView(hasSearch: !store.searchText.isEmpty)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -139,9 +125,9 @@ struct RootView: View {
                             )
                         }
                     case .list:
-                        ForEach(Array(store.filteredPorts.enumerated()), id: \.element.id) { idx, port in
+                        ForEach(Array(ports.enumerated()), id: \.element.id) { idx, port in
                             makeRow(port)
-                            if idx < store.filteredPorts.count - 1 {
+                            if idx < ports.count - 1 {
                                 Rectangle()
                                     .fill(Theme.line)
                                     .frame(height: 1)
@@ -401,5 +387,31 @@ struct RootView: View {
         case .info:    return ("info.circle.fill",             Theme.amber)
         case .error:   return ("exclamationmark.triangle.fill", Theme.danger)
         }
+    }
+}
+
+private struct ScanStatusLabel: View {
+    let store: PortStore
+    @Environment(PopoverVisibility.self) private var visibility
+
+    var body: some View {
+        let count = store.filteredPorts.count
+        if let lastScan = store.lastRefreshAt {
+            if visibility.isVisible {
+                TimelineView(.periodic(from: lastScan, by: 1)) { context in
+                    elapsedLabel(count: count, since: lastScan, now: context.date)
+                }
+            } else {
+                elapsedLabel(count: count, since: lastScan, now: Date())
+            }
+        } else {
+            Text(String(localized: "popover.header.metaCold \(count)"))
+        }
+    }
+
+    private func elapsedLabel(count: Int, since lastScan: Date, now: Date) -> Text {
+        let elapsed = max(0, now.timeIntervalSince(lastScan))
+        let unit = elapsed < 60 ? String(format: "%.1fs", elapsed) : "\(Int(elapsed / 60))m"
+        return Text(String(localized: "popover.header.meta \(count) \(unit)"))
     }
 }
