@@ -12,7 +12,7 @@ struct PortSectionView<RowContent: View>: View {
     let row: (PortInfo) -> RowContent
 
     var body: some View {
-        VStack(spacing: 0) {
+        LazyVStack(spacing: 0) {
             header
             if !isCollapsed {
                 ForEach(Array(ports.enumerated()), id: \.element.id) { idx, port in
