@@ -113,6 +113,7 @@ struct RootView: View {
         .padding(.vertical, 8)
         .contentShape(Rectangle())
         .onTapGesture { searchFocused = true }
+        .hoverFeedback(radius: 0)
     }
 
     // MARK: - Rows / empty state
@@ -257,6 +258,7 @@ struct RootView: View {
                     .foregroundStyle(Theme.inkFaint)
             }
             .buttonStyle(.plain)
+            .hoverFeedback()
             .keyboardShortcut("r", modifiers: .command)
             .help("popover.refreshNow")
 
@@ -276,6 +278,7 @@ struct RootView: View {
                     .foregroundStyle(Theme.inkFaint)
             }
             .buttonStyle(.plain)
+            .hoverFeedback()
             .keyboardShortcut(",", modifiers: .command)
         }
         .padding(.horizontal, 14)
@@ -310,6 +313,7 @@ struct RootView: View {
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
+        .hoverFeedback()
         .help("popover.pinMenu.help")
     }
 
@@ -352,6 +356,7 @@ struct RootView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .hoverFeedback(radius: 3, outset: -2)
         .help(mode == .sections ? "popover.viewMode.sections" : "popover.viewMode.list")
     }
 

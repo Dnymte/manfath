@@ -283,6 +283,7 @@ Views/
   PortList.swift               // scrollable list with diff animation
   PortRow.swift                // single row, hover, actions
   InspectPanel.swift           // inline expanded row content
+  HoverFeedback.swift          // popover control highlights and bounds
   EmptyStateView.swift
   FooterView.swift
   SearchField.swift

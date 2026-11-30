@@ -13,9 +13,12 @@ struct PortRow: View {
     let onTunnelReady: (URL) -> Void
 
     @Environment(TunnelStore.self) private var tunnelStore
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.isEnabled) private var isEnabled
     @State private var isHovering = false
     @State private var isExpanded = false
-    @State private var killHovering = false
+    @State private var pointerOverKill = false
+    @State private var showsKillLabel = false
     @State private var killHoverDebounce: Task<Void, Never>?
     @State private var confirmingKill = false
     @State private var confirmResetTask: Task<Void, Never>?
@@ -23,6 +26,8 @@ struct PortRow: View {
     /// by `.onChange` so we can auto-copy the public URL the moment
     /// ngrok / cloudflared finishes booting.
     @State private var autoCopyOnReady: Bool = false
+
+    private var killHovering: Bool { isEnabled && pointerOverKill }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -36,12 +41,10 @@ struct PortRow: View {
                 )
             }
         }
-        .background(
-            isHovering || isExpanded
-                ? Theme.ink.opacity(0.025)
-                : Color.clear
-        )
-        .animation(.easeInOut(duration: 0.15), value: isHovering)
+        .background {
+            (isExpanded || (isEnabled && isHovering) ? Theme.ink.opacity(0.025) : .clear)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.15), value: isHovering)
+        }
         .animation(.easeInOut(duration: 0.2), value: isExpanded)
         .onChange(of: tunnelStore.tunnels[port.port]?.status) { _, newStatus in
             if autoCopyOnReady, case .running(let url) = newStatus {
@@ -95,6 +98,7 @@ struct PortRow: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .hoverFeedback(outset: 3)
 
             // Action pills — opacity .35 at rest, full on row hover.
             HStack(spacing: 6) {
@@ -112,8 +116,8 @@ struct PortRow: View {
                 )
                 killPill
             }
-            .opacity(isHovering ? 1.0 : 0.35)
-            .animation(.easeInOut(duration: 0.15), value: isHovering)
+            .opacity(isEnabled && isHovering ? 1.0 : 0.35)
+            .animation(reduceMotion ? nil : .easeInOut(duration: 0.15), value: isHovering)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
@@ -225,7 +229,7 @@ struct PortRow: View {
     // MARK: - Kill pill (hover styling + two-tap confirm)
 
     private var killPill: some View {
-        let labelExpanded = killHovering || confirmingKill
+        let labelExpanded = (isEnabled && showsKillLabel) || confirmingKill
         return Button(action: handleKillTap) {
             HStack(spacing: 4) {
                 Image(systemName: confirmingKill ? "exclamationmark.triangle.fill" : "trash")
@@ -260,19 +264,20 @@ struct PortRow: View {
         }
         .buttonStyle(.plain)
         .onHover { hovering in
+            pointerOverKill = hovering
             killHoverDebounce?.cancel()
             if hovering {
                 killHoverDebounce = Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(220))
-                    if !Task.isCancelled { killHovering = true }
+                    if !Task.isCancelled { showsKillLabel = true }
                 }
             } else {
-                killHovering = false
+                showsKillLabel = false
                 resetKillConfirm()
             }
         }
-        .animation(.easeInOut(duration: 0.28), value: killHovering)
-        .animation(.easeInOut(duration: 0.18), value: confirmingKill)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.28), value: showsKillLabel)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: confirmingKill)
         .help(confirmingKill ? "row.confirmKill \(Int(port.pid))" : "row.killPid \(Int(port.pid))")
     }
 
@@ -283,12 +288,12 @@ struct PortRow: View {
 
     private var killBackground: Color {
         if confirmingKill { return Theme.danger }
-        return killHovering ? Theme.danger.opacity(0.06) : .clear
+        return killHovering ? Theme.danger.opacity(0.14) : .clear
     }
 
     private var killBorder: Color {
         if confirmingKill { return Theme.danger }
-        return killHovering ? Theme.danger.opacity(0.3) : Theme.line
+        return killHovering ? Theme.danger.opacity(0.5) : Theme.line
     }
 
     private func handleKillTap() {

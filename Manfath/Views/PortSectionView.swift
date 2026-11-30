@@ -65,6 +65,7 @@ struct PortSectionView<RowContent: View>: View {
             .background(Color.black.opacity(0.12))
         }
         .buttonStyle(.plain)
+        .hoverFeedback(radius: 0)
     }
 }
 
