@@ -75,7 +75,7 @@ struct InspectPanel: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Share publicly")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.inkDim)
 
                 if let tunnel {
                     tunnelStatusView(tunnel)
@@ -343,7 +343,7 @@ struct InspectPanel: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Test on phone")
                     .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .foregroundStyle(Theme.inkDim)
                 Text(url)
                     .font(.caption.monospaced())
                     .textSelection(.enabled)
@@ -422,7 +422,7 @@ struct InspectPanel: View {
     private func labelColumn(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(Theme.inkDim)
             .frame(width: 64, alignment: .leading)
     }
 
@@ -454,10 +454,10 @@ struct InspectPanel: View {
 
     private func httpStatusColor(_ status: Int) -> Color {
         switch status {
-        case 200..<300: return .green
-        case 300..<400: return .blue
-        case 400..<500: return .orange
-        case 500..<600: return .red
+        case 200..<300: return Theme.amber
+        case 300..<400: return Theme.cyan
+        case 400..<500: return Theme.warning
+        case 500..<600: return Theme.danger
         default: return .primary
         }
     }

@@ -39,12 +39,14 @@ final class MenuBarController: NSObject {
 
     // MARK: - Popover
 
+    func setAppearance(_ appearance: NSAppearance) {
+        // Keep the popover material and its SwiftUI content in the same appearance.
+        popover.appearance = appearance
+    }
+
     private func configurePopover() {
         popover.behavior = .transient
         popover.contentSize = NSSize(width: 420, height: 560)
-        // Match the popover gradient — without this the system fills
-        // the rounded corners with the default vibrant material.
-        popover.appearance = NSAppearance(named: .darkAqua)
         popover.contentViewController = NSHostingController(
             rootView: RootView(store: store)
                 .environment(tunnelStore)
