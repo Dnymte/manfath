@@ -287,10 +287,9 @@ Views/
   FooterView.swift
   SearchField.swift
   Settings/
-    SettingsWindow.swift       // AppKit window hosting SwiftUI
+    SettingsView.swift         // Sidebar and shared pane styling
     GeneralTab.swift
     FiltersTab.swift
-    TunnelsTab.swift
     AboutTab.swift
 ```
 
@@ -408,14 +407,14 @@ T+260ms PortStore merges enrichment into the matching PortInfo.
 
 ## 11. Settings window
 
-Separate AppKit `NSWindow` hosting a SwiftUI `TabView`. Opened via
-footer gear or `⌘,`. Not part of the popover — popover dismisses on
-focus loss, which would be hostile to editing settings.
+The footer gear and `⌘,` open an AppKit `NSWindow` with native window controls.
+`AppDelegate` owns the window and hosts the SwiftUI Settings sidebar.
 
-Tabs: **General** (interval, hotkey, appearance, launch at login),
-**Filters** (min port, blocklist editor), **Tunnels** (provider list,
-install status, per-provider config), **About** (version, credits,
-licenses, update note pointing at Homebrew).
+**General** contains preferences, the shortcut recorder, and launch at login.
+**Filters & Groups** contains the visible port range, pinned and suggested
+groups, and the blocklist. **About** contains the version, update note, and
+project links. The panes share Settings colors and spacing, with the dark colors
+drawn from the popover theme.
 
 ---
 
