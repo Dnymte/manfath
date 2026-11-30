@@ -96,7 +96,8 @@ final class TunnelStoreTests: XCTestCase {
         await store.refreshInstallState()
 
         store.start(port: 3000)
-        try await waitUntil { (store.tunnels[3000]?.logLines.count ?? 0) >= 100 }
+        // Wait for the last scripted line, not just a full buffer.
+        try await waitUntil { store.tunnels[3000]?.logLines.last == "line 149" }
 
         XCTAssertEqual(store.tunnels[3000]?.logLines.count, 100)
         // Oldest entries dropped, newest kept
