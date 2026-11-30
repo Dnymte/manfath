@@ -238,8 +238,10 @@ struct RootView: View {
 
     // MARK: - Footer
 
+    private static let footerControlSpacing: CGFloat = 2
+
     private var footer: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Self.footerControlSpacing) {
             HStack(spacing: 6) {
                 BlinkingDot(color: Theme.amberSoft, size: 5, glow: 6)
                 Text(scanCadenceLabel)
@@ -252,13 +254,12 @@ struct RootView: View {
             Button {
                 Task { await store.refreshNow() }
             } label: {
-                Image(systemName: "arrow.clockwise")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Theme.inkFaint)
+                footerIcon("arrow.clockwise", verticalOffset: -0.5)
             }
             .buttonStyle(.plain)
             .keyboardShortcut("r", modifiers: .command)
             .help("popover.refreshNow")
+            .accessibilityLabel(Text("Refresh now"))
 
             pinPresetMenu
 
@@ -271,16 +272,29 @@ struct RootView: View {
                     from: nil
                 )
             } label: {
-                Image(systemName: "gearshape")
-                    .font(.system(size: 11))
-                    .foregroundStyle(Theme.inkFaint)
+                footerIcon("gearshape")
             }
             .buttonStyle(.plain)
             .keyboardShortcut(",", modifiers: .command)
+            .accessibilityLabel(Text("menu.preferences"))
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
         .background(Color.black.opacity(0.15))
+    }
+
+    private func footerIcon(
+        _ symbol: String,
+        size: CGFloat = 11,
+        selected: Bool = false,
+        verticalOffset: CGFloat = 0
+    ) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: size, weight: .regular))
+            .foregroundStyle(selected ? Theme.ink : Theme.inkDim)
+            .offset(y: verticalOffset)
+            .frame(width: 28, height: 22)
+            .contentShape(Rectangle())
     }
 
     /// Footer pin menu — lets the user toggle preset groups without
@@ -303,14 +317,15 @@ struct RootView: View {
                 }
             }
         } label: {
-            Image(systemName: "pin")
-                .font(.system(size: 11))
-                .foregroundStyle(Theme.inkFaint)
+            footerIcon("pin", size: 10)
         }
-        .menuStyle(.borderlessButton)
+        // Use the same bounds for the native menu as for the other actions.
+        .menuStyle(.button)
+        .buttonStyle(.plain)
         .menuIndicator(.hidden)
         .fixedSize()
         .help("popover.pinMenu.help")
+        .accessibilityLabel(Text("popover.pinMenu.help"))
     }
 
     private func isPresetPinned(_ id: String) -> Bool {
@@ -329,30 +344,31 @@ struct RootView: View {
     /// through `settings.viewMode`.
     private var viewModeToggle: some View {
         HStack(spacing: 0) {
-            viewModeSegment(.sections, icon: "rectangle.3.group")
-            viewModeSegment(.list, icon: "list.bullet")
+            viewModeSegment(.sections, icon: "list.bullet.below.rectangle", size: 10)
+            viewModeSegment(.list, icon: "list.bullet", size: 11)
         }
-        .overlay(
-            RoundedRectangle(cornerRadius: 5)
-                .stroke(Theme.line, lineWidth: 1)
-        )
+        .background(Theme.ink.opacity(0.05), in: RoundedRectangle(cornerRadius: 5))
     }
 
-    private func viewModeSegment(_ mode: PopoverViewMode, icon: String) -> some View {
+    private func viewModeSegment(_ mode: PopoverViewMode, icon: String, size: CGFloat) -> some View {
         let active = store.settings.viewMode == mode
+        let title: LocalizedStringKey = mode == .sections ? "popover.viewMode.sections" : "popover.viewMode.list"
         return Button {
             store.settings.viewMode = mode
         } label: {
-            Image(systemName: icon)
-                .font(.system(size: 10, weight: .medium))
-                .foregroundStyle(active ? Theme.ink : Theme.inkFaint)
-                .padding(.horizontal, 7)
-                .padding(.vertical, 4)
-                .background(active ? Theme.ink.opacity(0.06) : .clear)
-                .contentShape(Rectangle())
+            footerIcon(icon, size: size, selected: active)
+                .background {
+                    if active {
+                        RoundedRectangle(cornerRadius: 3)
+                            .fill(Theme.ink.opacity(0.18))
+                            .padding(2)
+                    }
+                }
         }
         .buttonStyle(.plain)
         .help(mode == .sections ? "popover.viewMode.sections" : "popover.viewMode.list")
+        .accessibilityLabel(Text(title))
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 
     private var scanCadenceLabel: String {
