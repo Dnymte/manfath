@@ -9,9 +9,10 @@ below are populated in **Settings → Secrets and variables → Actions**.
 
 | Name | What it is | How to get it |
 |------|------------|---------------|
-| `APPLE_ID` | The Apple ID email for the developer account | e.g. `you@example.com` |
-| `APPLE_TEAM_ID` | 10-char team identifier | Apple Developer → Membership |
-| `APPLE_APP_SPECIFIC_PASSWORD` | App-specific password for `notarytool` | [appleid.apple.com](https://appleid.apple.com) → Sign-In and Security → App-Specific Passwords |
+| `APPLE_TEAM_ID` | 10-char team identifier (must match `teamID` in `Scripts/ExportOptions.plist`) | Apple Developer → Membership |
+| `NOTARY_API_KEY_P8` | Contents of the App Store Connect API key (`AuthKey_XXXX.p8`) used by `notarytool` | App Store Connect → Users and Access → Integrations → Team Keys |
+| `NOTARY_API_KEY_ID` | Key ID of that API key | same page |
+| `NOTARY_API_ISSUER_ID` | Issuer ID of the team | same page |
 | `CODE_SIGN_IDENTITY` | Full identity name | e.g. `Developer ID Application: Your Name (TEAMID)` |
 | `DEVELOPER_ID_CERT_P12` | base64-encoded `.p12` of your Developer ID Application cert | see "Exporting the cert" below |
 | `DEVELOPER_ID_CERT_PASSWORD` | The password you set when exporting the `.p12` | choose any value, just keep it consistent |
