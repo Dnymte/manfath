@@ -24,22 +24,20 @@ Drop `index.html` on any static host:
 
 ## What's wired
 
-- **Live stars / contributors / version** — fetched from the GitHub
-  API on page load (`fetchRepoStats()` near the bottom of the file).
-  Falls back to dashes on error / rate limit.
-- **Brew install command** — points at the Homebrew tap path,
-  `brew install --cask Dnymte/tap/manfath`.
-- **Language switcher** — English / Arabic, persisted in
-  `localStorage` under `manfath.lang`. RTL flip is automatic.
+- **Landing page** — `index.html` plus everything under `assets/landing/`
+  (styles, scripts, self-hosted fonts, rendered images). No third-party
+  requests.
+- **Brew install command** — `brew install --cask Dnymte/tap/manfath`.
+- **Language switcher** — English / Arabic via `?lang=ar`, persisted in
+  `localStorage` under `manfath.lang`. RTL flip is automatic, no reload.
+- **Blog** — `blog/` keeps its own styles in `assets/css/`.
 
 ## Updating
 
-The values most likely to need touching:
-
 | What | Where |
 |------|-------|
-| Repo slug | `const REPO = 'Dnymte/manfath'` near the bottom of `<script>` |
-| Brew command | search for `brew install --cask` (two places: visible block + clipboard handler) |
-| Default version label | `id="ghVersion"` initial text (overridden live by API) |
-| Hero version eyebrow | `"hero.eyebrow"` in `I18N.en` / `I18N.ar` |
-| Translations | `I18N.ar` block — keys mirror the `en` block 1:1 |
+| Version label | `Version 1.1.0` in `index.html` (two places), `softwareVersion` in the JSON-LD, `fact.version` in `assets/landing/i18n.js` |
+| Brew command | search for `brew install --cask` in `index.html` |
+| English copy | `index.html` (elements carry `data-i="key"`) |
+| Arabic copy | `assets/landing/i18n.js`, same keys |
+| FAQ | keep the on-page FAQ and the `FAQPage` JSON-LD in `index.html` identical |

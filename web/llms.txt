@@ -5,7 +5,7 @@
 ## At a glance
 
 - **Name:** Manfath (English) / منفذ (Arabic)
-- **Platform:** macOS 14 Sonoma or later (universal binary — Apple Silicon and Intel)
+- **Platform:** macOS 14 Sonoma or later (Apple Silicon)
 - **Distribution:** Free direct download (signed + notarized .dmg), Homebrew Cask (`brew install --cask Dnymte/tap/manfath`), GitHub Releases
 - **License:** MIT
 - **Source:** https://github.com/Dnymte/manfath
